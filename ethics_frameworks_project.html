@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --c1: #1a1a2e;
+    --c2: #16213e;
+    --c3: #0f3460;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --cream: #f5f0e8;
+    --muted: #8a8070;
+    --text: #2c2416;
+    --card-bg: rgba(255,255,255,0.92);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 60%, #1a1a2e 100%);
+    padding: 52px 40px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 30%, rgba(201,168,76,0.12) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 70%, rgba(201,168,76,0.08) 0%, transparent 40%);
+  }
+
+  .hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 0;
+    color: var(--gold);
+    opacity: 0.5;
+    font-size: 18px;
+    letter-spacing: 6px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: #fff;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 0 20px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .tab-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 16px 22px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: #0f3460;
+    border-bottom-color: var(--gold);
+  }
+
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Overview panel */
+  .overview-intro {
+    padding: 40px 0 8px;
+    text-align: center;
+  }
+
+  .overview-intro p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .framework-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+  .fw-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: all 0.22s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fw-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 2px 0 0 2px;
+  }
+
+  .fw-card[data-color="blue"]::before { background: #3b5bdb; }
+  .fw-card[data-color="green"]::before { background: #2f9e44; }
+  .fw-card[data-color="red"]::before { background: #c92a2a; }
+  .fw-card[data-color="amber"]::before { background: #e67700; }
+
+  .fw-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+    border-color: rgba(0,0,0,0.12);
+  }
+
+  .fw-card-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .fw-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+  }
+
+  .fw-card-thinker {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .fw-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #5a5048;
+  }
+
+  .fw-card .goto-btn {
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f3460;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+  }
+  .fw-card:hover .goto-btn { opacity: 1; }
+
+  .comparison-strip {
+    margin-top: 36px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.07);
+    padding: 28px;
+  }
+
+  .comparison-strip h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1a1a2e;
+  }
+
+  .dilemma-btn {
+    background: #f5f0e8;
+    border: 1px solid rgba(0,0,0,0.09);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .dilemma-btn:hover {
+    background: #ede7d9;
+    border-color: rgba(0,0,0,0.14);
+  }
+  .dilemma-btn strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .dilemma-btn span { color: var(--muted); font-size: 12px; }
+
+  .dilemma-responses {
+    display: none;
+    margin-top: 16px;
+    border-top: 1px solid rgba(0,0,0,0.07);
+    padding-top: 16px;
+  }
+  .dilemma-responses.show { display: block; }
+
+  .response-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .response-badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .badge-blue { background: #dbe4ff; color: #3b5bdb; }
+  .badge-green { background: #d3f9d8; color: #2f9e44; }
+  .badge-red { background: #ffe3e3; color: #c92a2a; }
+  .badge-amber { background: #fff3cd; color: #e67700; }
+
+  .response-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #5a5048;
+  }
+
+  /* Detail panels */
+  .detail-header {
+    padding: 48px 0 32px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    margin-bottom: 36px;
+  }
+
+  .detail-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .detail-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .detail-header .thinkers {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .detail-header .tagline {
+    font-size: 18px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #3a3025;
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+    line-height: 1.5;
+  }
+
+  .section-block {
+    margin-bottom: 28px;
+  }
+
+  .section-block h4 {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .section-block p, .section-block li {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #3a3025;
+  }
+
+  .section-block ul {
+    padding-left: 20px;
+  }
+
+  .section-block li {
+    margin-bottom: 6px;
+  }
+
+  .principle-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 22px;
+    border: 1px solid rgba(0,0,0,0.07);
+    margin-bottom: 12px;
+  }
+
+  .principle-card h5 {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+  }
+
+  .principle-card p {
+    font-size: 14px;
+    color: #5a5048;
+    line-height: 1.6;
+  }
+
+  .quote-block {
+    background: #1a1a2e;
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin: 28px 0;
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: var(--gold);
+    opacity: 0.4;
+    position: absolute;
+    top: 8px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .quote-block p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.65;
+    padding-left: 8px;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--gold-light);
+    opacity: 0.7;
+    padding-left: 8px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .strength-weakness {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .sw-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .sw-box h5 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .sw-box.strengths h5 { color: #2f9e44; }
+  .sw-box.weaknesses h5 { color: #c92a2a; }
+
+  .sw-box ul { padding-left: 16px; }
+  .sw-box li {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #5a5048;
+    margin-bottom: 5px;
+  }
+
+  .app-example {
+    background: #f5f0e8;
+    border-radius: 12px;
+    padding: 20px 22px;
+    border-left: 4px solid var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .app-example h5 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+
+  .app-example p {
+    font-size: 13px;
+    color: #5a5048;
+    line-height: 1.6;
+  }
+
+  /* Comparison panel */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .compare-table th {
+    background: #1a1a2e;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 16px;
+    text-align: left;
+  }
+
+  .compare-table th:first-child { color: var(--gold-light); }
+
+  .compare-table td {
+    font-size: 13px;
+    padding: 13px 16px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    color: #3a3025;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  .compare-table tr:nth-child(even) td { background: #faf8f4; }
+
+  .compare-table td:first-child {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin: 2px 2px 2px 0;
+  }
+
+  .back-btn {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Philosophy of Ethics</div>
+  <h1>The <em>Ethical</em> Frameworks</h1>
+  <p class="hero-sub">Four enduring traditions for reasoning about right and wrong — from ancient Athens to the modern world</p>
+  <div class="ornament">· · ✦ · ·</div>
+</div>
+
+<div class="nav-tabs" id="navTabs">
+  <button class="tab-btn active" onclick="showPanel('overview')">Overview</button>
+  <button class="tab-btn" onclick="showPanel('consequentialism')">Consequentialism</button>
+  <button class="tab-btn" onclick="showPanel('virtue')">Virtue Ethics</button>
+  <button class="tab-btn" onclick="showPanel('deontology')">Deontology</button>
+  <button class="tab-btn" onclick="showPanel('golden')">The Golden Rule</button>
+  <button class="tab-btn" onclick="showPanel('compare')">Compare</button>
+</div>
+
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div class="panel active" id="panel-overview">
+    <div class="overview-intro">
+      <p>Ethics is the philosophical study of morality — what we ought to do and why. These four frameworks represent humanity's most influential approaches to answering that question.</p>
+    </div>
+
+    <div class="framework-grid">
+      <div class="fw-card" data-color="blue" onclick="showPanel('consequentialism')">
+        <span class="fw-card-icon">⚖</span>
+        <h3>Consequentialism</h3>
+        <div class="fw-card-thinker">Bentham · Mill</div>
+        <p>An action is right if it produces the best outcomes for the greatest number of people. Morality is measured by results.</p>
+        <div class="goto-btn">Explore framework →</div>
+      </div>
+
+      <div class="fw-card" data-color="green" onclick="showPanel('virtue')">
+        <span class="fw-card-icon">◈</span>
+        <h3>Virtue Ethics</h3>
+        <div class="fw-card-thinker">Aristotle</div>
+        <p>Focus on character. A good person naturally does good things. Ask: what would a virtuous person do in this situation?</p>
+        <div class="goto-btn">Explore framework →</div>
+      </div>
+
+      <div class="fw-card" data-color="red" onclick="showPanel('deontology')">
+        <span class="fw-card-icon">◻</span>
+        <h3>Deontology</h3>
+        <div class="fw-card-thinker">Kant</div>
+        <p>Some actions are right or wrong regardless of outcomes. Follow the moral rules; respect the dignity of every person.</p>
+        <div class="goto-btn">Explore framework →</div>
+      </div>
+
+      <div class="fw-card" data-color="amber" onclick="showPanel('golden')">
+        <span class="fw-card-icon">◎</span>
+        <h3>The Golden Rule</h3>
+        <div class="fw-card-thinker">Universal · Cross-cultural</div>
+        <p>Treat others the way you want to be treated. Found across nearly every major world religion and culture in history.</p>
+        <div class="goto-btn">Explore framework →</div>
+      </div>
+    </div>
+
+    <div class="comparison-strip">
+      <h3>How do they differ? Try a moral dilemma</h3>
+
+      <button class="dilemma-btn" onclick="showDilemma('trolley')">
+        <strong>The Trolley Problem</strong>
+        <span>A runaway trolley will kill 5 people. You can pull a lever to divert it, killing 1. What do you do?</span>
+      </button>
+
+      <button class="dilemma-btn" onclick="showDilemma('lie')">
+        <strong>The Compassionate Lie</strong>
+        <span>Your friend asks if their presentation was good. It was poor. Do you tell the truth or spare their feelings?</span>
+      </button>
+
+      <button class="dilemma-btn" onclick="showDilemma('steal')">
+        <strong>Stealing to Survive</strong>
+        <span>A starving parent steals bread to feed their child. Is this morally permissible?</span>
+      </button>
+
+      <div class="dilemma-responses" id="dilemma-responses">
+        <div id="dilemma-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSEQUENTIALISM -->
+  <div class="panel" id="panel-consequentialism">
+    <div class="detail-header">
+      <div class="detail-eyebrow">Framework I</div>
+      <h2>Consequentialism</h2>
+      <div class="thinkers">Jeremy Bentham (1748–1832) · John Stuart Mill (1806–1873)</div>
+      <div class="tagline">An action is right if and only if it produces the best outcomes for the greatest number of people.</div>
+    </div>
+
+    <div class="section-block">
+      <h4>Core Idea</h4>
+      <p>Consequentialism holds that the moral value of an action is entirely determined by its consequences. What matters is not your intention, not the rule you follow — but what actually happens in the world as a result of your choice. If your action increases overall well-being, happiness, or "utility," it is morally right. If it decreases it, it is wrong.</p>
+    </div>
+
+    <div class="quote-block">
+      <p>Nature has placed mankind under the governance of two sovereign masters, pain and pleasure. It is for them alone to point out what we ought to do, as well as to determine what we shall do.</p>
+      <cite>— Jeremy Bentham, Introduction to the Principles of Morals and Legislation (1789)</cite>
+    </div>
+
+    <div class="section-block">
+      <h4>Key Principles</h4>
+      <div class="principle-card">
+        <h5>The Greatest Happiness Principle</h5>
+        <p>Actions are right in proportion as they tend to promote happiness; wrong as they tend to produce the reverse. Happiness means pleasure and freedom from pain.</p>
+      </div>
+      <div class="principle-card">
+        <h5>Impartiality</h5>
+        <p>Everyone's happiness counts equally. You must consider the well-being of all affected parties — you have no special claim to prioritize your own interests above others'.</p>
+      </div>
+      <div class="principle-card">
+        <h5>Mill's Refinement: Quality of Pleasure</h5>
+        <p>Mill distinguished "higher" intellectual pleasures from "lower" bodily ones. "Better to be Socrates dissatisfied than a fool satisfied." Not all pleasure is equal.</p>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h4>Modern Applications</h4>
+      <div class="app-example">
+        <h5>Public Policy &amp; Healthcare</h5>
+        <p>Cost-benefit analysis of policies, vaccine mandates for herd immunity, utilitarian arguments for universal healthcare — all weigh aggregate outcomes across populations.</p>
+      </div>
+      <div class="app-example">
+        <h5>Effective Altruism</h5>
+        <p>The contemporary movement to maximize good done with charitable resources — choosing causes by impact per dollar — is deeply consequentialist in spirit.</p>
+      </div>
+      <div class="app-example">
+        <h5>AI Ethics</h5>
+        <p>Debates about AI alignment often frame safety in utilitarian terms: minimize expected harm across all possible futures.</p>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h4>Strengths &amp; Criticisms</h4>
+      <div class="strength-weakness">
+        <div class="sw-box strengths">
+          <h5>Strengths</h5>
+          <ul>
+            <li>Intuitive — outcomes matter to everyone</li>
+            <li>Flexible and responsive to context</li>
+            <li>Provides concrete decision criteria</li>
+            <li>Takes all parties' interests seriously</li>
+          </ul>
+        </div>
+        <div class="sw-box weaknesses">
+          <h5>Criticisms</h5>
+          <ul>
+            <li>Can justify harming innocents for the majority</li>
+            <li>Outcomes are often unpredictable</li>
+            <li>Ignores rights and special obligations</li>
+            <li>Calculating utility is nearly impossible</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIRTUE ETHICS -->
+  <div class="panel" id="panel-virtue">
+    <div class="detail-header">
+      <div class="detail-eyebrow">Framework II</div>
+      <h2>Virtue Ethics</h2>
+      <div class="thinkers">Aristotle (384–322 BC) · Thomas Aquinas · Alasdair MacIntyre</div>
+      <div class="tagline">The central question is not "what should I do?" but "what kind of person should I be?"</div>
+    </div>
+
+    <div class="section-block">
+      <h4>Core Idea</h4>
+      <p>Virtue Ethics shifts the focus from actions and consequences to character. Instead of asking "what rule should I follow?" or "what produces the most good?", it asks: "what would a virtuous person do?" Morality is about cultivating excellent traits — virtues — that enable us to flourish as human beings. Ethics is not a set of constraints but a vision of human excellence.</p>
+    </div>
+
+    <div class="quote-block">
+      <p>We are what we repeatedly do. Excellence, then, is not an act but a habit.</p>
+      <cite>— Aristotle, Nicomachean Ethics</cite>
+    </div>
+
+    <div class="section-block">
+      <h4>The Cardinal Virtues</h4>
+      <div class="principle-card">
+        <h5>Prudence (Phronesis) — Practical Wisdom</h5>
+        <p>The capacity to discern the right course of action in any given situation. The master virtue that guides application of all others.</p>
+      </div>
+      <div class="principle-card">
+        <h5>Justice, Courage, Temperance</h5>
+        <p>Justice: giving each person their due. Courage: the mean between cowardice and recklessness. Temperance: balance in pleasures and desires.</p>
+      </div>
+      <div class="principle-card">
+        <h5>Eudaimonia — Flourishing</h5>
+        <p>The ultimate goal of human life. Often translated as "happiness," it really means living well and doing well — a complete, excellent, and meaningful life.</p>
+      </div>
+      <div class="principle-card">
+        <h5>The Doctrine of the Mean</h5>
+        <p>Virtue lies between two extremes (vices). Courage is the mean between cowardice and rashness. Generosity between miserliness and prodigality.</p>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h4>Modern Applications</h4>
+      <div class="app-example">
+        <h5>Medical Ethics &amp; Professional Character</h5>
+        <p>Medical virtue ethics asks not just "is this procedure permitted?" but "what does a compassionate, honest, and prudent physician do?" Character-based professional codes draw on this tradition.</p>
+      </div>
+      <div class="app-example">
+        <h5>Leadership &amp; Moral Education</h5>
+        <p>Corporate and political leadership discourse increasingly emphasizes character — integrity, humility, courage — over rule compliance. Moral education focuses on habit formation.</p>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h4>Strengths &amp; Criticisms</h4>
+      <div class="strength-weakness">
+        <div class="sw-box strengths">
+          <h5>Strengths</h5>
+          <ul>
+            <li>Rich account of human moral psychology</li>
+            <li>Emphasizes moral development over time</li>
+            <li>Connects ethics to human flourishing</li>
+            <li>Flexible across contexts via practical wisdom</li>
+          </ul>
+        </div>
+        <div class="sw-box weaknesses">
+          <h5>Criticisms</h5>
+          <ul>
+            <li>Can be culturally relative — which virtues?</li>
+            <li>Provides less clear action guidance</li>
+            <li>Risk of elitism (who decides the virtuous?)</li>
+            <li>Can rationalize bias as "character"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEONTOLOGY -->
+  <div class="panel" id="panel-deontology">
+    <div class="detail-header">
+      <div class="detail-eyebrow">Framework III</div>
+      <h2>Deontology</h2>
+      <div class="thinkers">Immanuel Kant (1724–1804) · W.D. Ross · John Rawls</div>
+      <div class="tagline">Some actions are intrinsically right or wrong, regardless of their consequences. Duty and respect for persons are paramount.</div>
+    </div>
+
+    <div class="section-block">
+      <h4>Core Idea</h4>
+      <p>Deontology holds that morality consists in following moral rules or duties, irrespective of outcomes. The rightness of an action is not determined by what it produces, but by its conformity to moral law. Kant argued that rational beings have inherent dignity that must be respected — we must never treat people merely as instruments for our ends.</p>
+    </div>
+
+    <div class="quote-block">
+      <p>Act only according to that maxim whereby you can at the same time will that it should become a universal law.</p>
+      <cite>— Immanuel Kant, Groundwork of the Metaphysics of Morals (1785)</cite>
+    </div>
+
+    <div class="section-block">
+      <h4>The Categorical Imperative</h4>
+      <div class="principle-card">
+        <h5>The Universal Law Formula</h5>
+        <p>Act only on a principle you could consistently will to be a universal law for all rational beings. If universalizing your maxim produces a contradiction, the action is forbidden.</p>
+      </div>
+      <div class="principle-card">
+        <h5>The Humanity Formula</h5>
+        <p>"Act so that you treat humanity, whether in your own person or in that of another, always as an end and never as a means only." People have absolute dignity and cannot be used as mere tools.</p>
+      </div>
+      <div class="principle-card">
+        <h5>Ross's Prima Facie Duties</h5>
+        <p>W.D. Ross softened Kant with a pluralism of duties — fidelity, reparation, gratitude, non-maleficence, beneficence — that can conflict and must be weighed through judgment.</p>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h4>Modern Applications</h4>
+      <div class="app-example">
+        <h5>Human Rights &amp; Constitutional Law</h5>
+        <p>The language of inalienable rights — rights that cannot be violated even for good consequences — is deontological at its foundation. Rights function as "trumps" over utilitarian calculations.</p>
+      </div>
+      <div class="app-example">
+        <h5>Bioethics: Informed Consent</h5>
+        <p>The requirement that patients consent to medical procedures, even when overriding their refusal might produce better outcomes, reflects the Kantian principle of respect for autonomy.</p>
+      </div>
+      <div class="app-example">
+        <h5>Rawls's Theory of Justice</h5>
+        <p>John Rawls's "veil of ignorance" thought experiment — designing a just society without knowing your place in it — is a deontological approach to distributive justice.</p>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h4>Strengths &amp; Criticisms</h4>
+      <div class="strength-weakness">
+        <div class="sw-box strengths">
+          <h5>Strengths</h5>
+          <ul>
+            <li>Protects individual rights absolutely</li>
+            <li>Provides clear, stable moral rules</li>
+            <li>Respects human dignity unconditionally</li>
+            <li>Foundation for human rights discourse</li>
+          </ul>
+        </div>
+        <div class="sw-box weaknesses">
+          <h5>Criticisms</h5>
+          <ul>
+            <li>Can produce absurd outcomes (lying to murderers)</li>
+            <li>Rigid — unable to weigh competing duties</li>
+            <li>Whose rational framework counts?</li>
+            <li>Ignores the reality of consequences</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOLDEN RULE -->
+  <div class="panel" id="panel-golden">
+    <div class="detail-header">
+      <div class="detail-eyebrow">Framework IV</div>
+      <h2>The Golden Rule</h2>
+      <div class="thinkers">Universal · Present in virtually every major world tradition</div>
+      <div class="tagline">Treat others the way you want to be treated. In its negative form: do not do to others what you would not want done to yourself.</div>
+    </div>
+
+    <div class="section-block">
+      <h4>Core Idea</h4>
+      <p>The Golden Rule is perhaps the most widely shared moral principle in human history. It appears, in remarkably similar form, across cultures that had no contact with one another — suggesting it may reflect something deep about the structure of social life itself. Its power lies in its simplicity: it requires only that you extend to others the same consideration you naturally demand for yourself.</p>
+    </div>
+
+    <div class="section-block">
+      <h4>Across Traditions</h4>
+      <div class="principle-card">
+        <h5>Christianity</h5>
+        <p>"Do unto others as you would have them do unto you." — Matthew 7:12. Jesus presented this as a summary of the entire Law and the Prophets.</p>
+      </div>
+      <div class="principle-card">
+        <h5>Judaism</h5>
+        <p>"What is hateful to you, do not do to your neighbor. This is the whole Torah; all the rest is commentary." — Rabbi Hillel, Talmud Shabbat 31a</p>
+      </div>
+      <div class="principle-card">
+        <h5>Islam</h5>
+        <p>"None of you truly believes until he wishes for his brother what he wishes for himself." — Hadith of the Prophet Muhammad (Bukhari)</p>
+      </div>
+      <div class="principle-card">
+        <h5>Confucianism</h5>
+        <p>"Do not impose on others what you yourself do not desire." — Confucius, Analects 12:2. This negative (Silver Rule) form is the most common across traditions.</p>
+      </div>
+      <div class="principle-card">
+        <h5>Buddhism</h5>
+        <p>"Treat not others in ways that you yourself would find hurtful." — The Buddha, Udanavarga 5:18</p>
+      </div>
+      <div class="principle-card">
+        <h5>Hinduism</h5>
+        <p>"This is the sum of all true righteousness: treat others, as thou wouldst thyself be treated." — Mahabharata, Shanti Parva 167:9</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>The Golden Rule is of no use to you whatever unless you realize that it is your move.</p>
+      <cite>— Frank Crane</cite>
+    </div>
+
+    <div class="section-block">
+      <h4>Philosophical Significance</h4>
+      <p>The Golden Rule can be seen as a simplified version of Kant's humanity formula — it asks you to imaginatively reverse roles. It also has a consequentialist dimension: a world in which everyone follows this rule would likely produce greater overall well-being. And it resonates with virtue ethics: empathy and reciprocity are themselves virtues. The Rule's universality suggests it may capture a bedrock of moral intuition that all other frameworks build upon.</p>
+    </div>
+
+    <div class="section-block">
+      <h4>Strengths &amp; Limitations</h4>
+      <div class="strength-weakness">
+        <div class="sw-box strengths">
+          <h5>Strengths</h5>
+          <ul>
+            <li>Universal — appears across all cultures</li>
+            <li>Simple and immediately understandable</li>
+            <li>Cultivates empathy and perspective-taking</li>
+            <li>Accessible without philosophical training</li>
+          </ul>
+        </div>
+        <div class="sw-box weaknesses">
+          <h5>Limitations</h5>
+          <ul>
+            <li>People want different things (Shaw's objection)</li>
+            <li>Can justify paternalism ("I'd want this for me...")</li>
+            <li>Unclear in edge cases and complex duties</li>
+            <li>Assumes similarity between self and other</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE -->
+  <div class="panel" id="panel-compare">
+    <div class="detail-header">
+      <div class="detail-eyebrow">Analysis</div>
+      <h2>Comparative Overview</h2>
+      <div class="tagline" style="font-style: normal; font-size: 15px; font-family: 'DM Sans', sans-serif; border-left-color: var(--gold);">Each framework illuminates a different dimension of moral life. Most ethicists today draw on all four.</div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Consequentialism</th>
+          <th>Virtue Ethics</th>
+          <th>Deontology</th>
+          <th>Golden Rule</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Central Question</td>
+          <td>What produces the best outcomes?</td>
+          <td>What would a virtuous person do?</td>
+          <td>What does duty require?</td>
+          <td>Would I want this done to me?</td>
+        </tr>
+        <tr>
+          <td>Moral Focus</td>
+          <td>Consequences &amp; well-being</td>
+          <td>Character &amp; virtue</td>
+          <td>Rules &amp; duties</td>
+          <td>Reciprocity &amp; empathy</td>
+        </tr>
+        <tr>
+          <td>Key Thinkers</td>
+          <td>Bentham, Mill, Singer</td>
+          <td>Aristotle, Aquinas, MacIntyre</td>
+          <td>Kant, Ross, Rawls</td>
+          <td>Universal — all traditions</td>
+        </tr>
+        <tr>
+          <td>On Lying</td>
+          <td>Permissible if it produces better outcomes</td>
+          <td>Depends — an honest person usually does not lie</td>
+          <td>Lying is always wrong — a categorical duty</td>
+          <td>Would you want to be lied to?</td>
+        </tr>
+        <tr>
+          <td>On Trolley Problem</td>
+          <td>Pull the lever — save 5 lives</td>
+          <td>A compassionate, courageous person acts to save more</td>
+          <td>May not pull — using one person as a means is forbidden</td>
+          <td>You'd want others to save as many as possible</td>
+        </tr>
+        <tr>
+          <td>Moral Authority</td>
+          <td>Outcomes &amp; welfare calculations</td>
+          <td>Community, practical wisdom, human nature</td>
+          <td>Reason &amp; rational law</td>
+          <td>Empathy &amp; universal human experience</td>
+        </tr>
+        <tr>
+          <td>Main Strength</td>
+          <td>Practical; takes consequences seriously</td>
+          <td>Rich account of moral character</td>
+          <td>Absolute protection of rights</td>
+          <td>Universal accessibility</td>
+        </tr>
+        <tr>
+          <td>Main Weakness</td>
+          <td>Can justify harming minorities for majority</td>
+          <td>Less action-guiding in clear cases</td>
+          <td>Can produce absurd results</td>
+          <td>People want different things</td>
+        </tr>
+        <tr>
+          <td>Modern Legacy</td>
+          <td>Policy analysis, effective altruism</td>
+          <td>Professional ethics, leadership</td>
+          <td>Human rights, constitutional law</td>
+          <td>Cross-cultural dialogue</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 32px; background: #fff; border-radius: 16px; padding: 28px; border: 1px solid rgba(0,0,0,0.07);">
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin-bottom: 16px; color: #1a1a2e;">Pluralism: Using All Four</h3>
+      <p style="font-size: 15px; line-height: 1.75; color: #3a3025; margin-bottom: 12px;">Most contemporary ethicists are pluralists — they believe no single framework captures the whole of morality. Consequences matter. Character matters. Rights matter. Reciprocity matters.</p>
+      <p style="font-size: 15px; line-height: 1.75; color: #3a3025;">A useful heuristic: when these frameworks <em>converge</em> on an answer, you can be more confident you're on solid moral ground. When they diverge — as they do in genuine dilemmas — that divergence itself reveals the moral complexity of the situation.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const dilemmas = {
+  trolley: {
+    title: 'The Trolley Problem',
+    responses: [
+      { label: 'Consequentialism', badge: 'badge-blue', text: 'Pull the lever. Five lives saved outweighs one life lost. The moral calculus is clear: maximize overall welfare, even if the action directly causes one death.' },
+      { label: 'Virtue Ethics', badge: 'badge-green', text: 'A courageous and compassionate person acts decisively to save as many lives as possible. Practical wisdom (phronesis) guides us to accept a terrible trade-off rather than allow avoidable tragedy.' },
+      { label: 'Deontology', badge: 'badge-red', text: 'This is deeply contested for Kantians. Pulling the lever uses the one person as a means to save five — violating their dignity. Some deontologists say: do not pull; others say it depends on the specific duty involved.' },
+      { label: 'Golden Rule', badge: 'badge-amber', text: 'If you were the one person, you would want others to spare the five. If you were one of the five, you would want someone to act. Most people intuitively feel the lever should be pulled.' }
+    ]
+  },
+  lie: {
+    title: 'The Compassionate Lie',
+    responses: [
+      { label: 'Consequentialism', badge: 'badge-blue', text: 'Tell a kind lie (or soften the truth) if it prevents suffering without causing harm. If the presentation cannot be improved anyway, the truth causes only pain. Optimize for well-being.' },
+      { label: 'Virtue Ethics', badge: 'badge-green', text: 'An honest person is honest — but a tactful person finds ways to deliver truth compassionately. The virtue of honesty must be balanced with kindness. Share the truth, but with care.' },
+      { label: 'Deontology', badge: 'badge-red', text: 'Kant famously argued you must not lie even to spare feelings — lying violates a categorical duty. The friend has a right to the truth. To lie would be to disrespect their rational autonomy.' },
+      { label: 'Golden Rule', badge: 'badge-amber', text: 'Would you want a friend to lie to spare your feelings? Many people actually want honest feedback from those they trust — but delivered with kindness. Empathy guides the form, honesty the content.' }
+    ]
+  },
+  steal: {
+    title: 'Stealing to Survive',
+    responses: [
+      { label: 'Consequentialism', badge: 'badge-blue', text: 'Permissible, possibly obligatory. The welfare of the child far outweighs the minor harm to the baker, especially if the baker can absorb the loss. Outcomes favor the theft.' },
+      { label: 'Virtue Ethics', badge: 'badge-green', text: 'A loving parent does what must be done to protect their child — this reflects the virtue of love and parental duty. The circumstances are so extreme that a virtuous person would steal, but with remorse and intent to repay.' },
+      { label: 'Deontology', badge: 'badge-red', text: 'Strictly speaking, theft violates a duty and the baker\'s rights. However, many deontologists (following Ross) allow that the duty to preserve life can override the duty not to steal in extremis.' },
+      { label: 'Golden Rule', badge: 'badge-amber', text: 'If you were the baker and knew the full circumstances, would you want the bread back so badly you\'d let a child starve? Most would consent to the "theft" — the Rule supports the parent\'s act.' }
+    ]
+  }
+};
+
+let activeDilemma = null;
+
+function showDilemma(key) {
+  const data = dilemmas[key];
+  const responses = document.getElementById('dilemma-responses');
+  const body = document.getElementById('dilemma-body');
+
+  if (activeDilemma === key) {
+    responses.classList.remove('show');
+    activeDilemma = null;
+    return;
+  }
+
+  activeDilemma = key;
+
+  body.innerHTML = data.responses.map(r => `
+    <div class="response-row">
+      <span class="response-badge ${r.badge}">${r.label}</span>
+      <p class="response-text">${r.text}</p>
+    </div>
+  `).join('');
+
+  responses.classList.add('show');
+}
+
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.getAttribute('onclick').includes(id)) b.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
